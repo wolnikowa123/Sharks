@@ -245,7 +245,7 @@ const data: Coach[] = [
     name: "Olaf - założyciel Sharks",
     role: "Koszykówka",
     photo: PortraitOlaf,
-    bio: "Hej, jestem Olaf - jestem tenerem II klasy żeglarstwa, absolwentem AWFiS Gdańsk. Posiadam ponad 16-letnie doświadczenie w pracy z dziećmi na boisku. Moi wychowankowie to między innymi: reprezentaci kadry pomorze, kadry polski, mistrzowie i wicemistrzowie Polski.",
+    bio: "Hej, jestem Olaf - jestem tenerem II klasy żeglarstwa, absolwentem AWFiS Gdańsk. Posiadam trenerską kategorię A i ponad 16-letnie doświadczenie w pracy z dziećmi na boisku. Moi wychowankowie to między innymi: reprezentaci kadry pomorze, kadry polski, mistrzowie i wicemistrzowie Polski.",
   },
   {
     name: "Iwo",
