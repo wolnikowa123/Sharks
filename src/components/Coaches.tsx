@@ -13,6 +13,7 @@ import PortraitMichal from "../assets/portret_MICHAL.jpg";
 import PortraitAdam from "../assets/adam.jpeg";
 import PortraitAntek from "../assets/antek.jpeg";
 import PortraitMartyna from "../assets/martyna.jpeg";
+import PortraitGosia from "../assets/portret_GOSIA.jpg";
 
 type Coach = {
   name: string;
@@ -165,11 +166,18 @@ const BackTitle = styled.div`
   color: #fff;
 `;
 
-const BackText = styled.p`
+const BackText = styled.p<{ $compact?: boolean }>`
   margin: 0;
   opacity: 0.95;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.95);
+
+  /* długie bio: mniejszy tekst w wąskich kartach (układ 4 kolumn) */
+  @media (min-width: 1001px) {
+    ${({ $compact }) =>
+      $compact &&
+      "font-size: clamp(11px, 1.14vw, 12.75px); line-height: 1.3;"}
+  }
 `;
 
 /** --- Mobile simple card --- */
@@ -309,6 +317,16 @@ const data: Coach[] = [
     },
     bio: "Hej! jestem Martyna i z siatkówką jestem związana od 8 roku życia, a doświadczenie które przez ten czas zdobyłam staram się jak najlepiej przekazywać swoim zawodnikom. W swojej pracy uwielbiam to, że mogę dzielić się swoją pasją, obserwować rozwój swoich zawodników i cieszyć się z nimi z każdego sukcesu.",
   },
+  {
+    name: "Gosia",
+    role: "Koszykówka",
+    photo: PortraitGosia,
+    crop: {
+      desktop: "center top",
+      mobile: "center top",
+    },
+    bio: "Cześć, jestem Gosia – była zawodniczka amerykańskiej ligi NCAA Division I i Division II oraz wychowanka GTK Gdynia. W swojej koszykarskiej karierze występowałam na szczeblu wojewódzkim, krajowym oraz międzynarodowym, zdobywając m.in. medale na Mistrzostwach Polski oraz złoto na Ogólnopolskiej Olimpiadzie Młodzieży. W Stanach Zjednoczonych rywalizowałam na parkietach jednych z najlepszych konferencji w kraju. Teraz wracam do Gdyni, aby dzielić się moją koszykarską wiedzą i doświadczeniem z Wami.",
+  },
 ];
 
 /* Desktop / tablet flip card */
@@ -349,7 +367,7 @@ function CoachCardDesktop({ coach }: { coach: Coach }) {
           <BackTitle>
             {coach.name} — {coach.role}
           </BackTitle>
-          <BackText>{coach.bio}</BackText>
+          <BackText $compact={coach.bio.length > 400}>{coach.bio}</BackText>
         </Back>
       </CardInner>
     </CardWrap>
